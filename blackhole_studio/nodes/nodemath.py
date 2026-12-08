@@ -244,7 +244,7 @@ class Graph:
 
     def transform(self, v, src, dst, kind="POINT"):
         n = self.node("ShaderNodeVectorTransform", vector_type=kind,
-                      convert_from=src, convert_to=dst)s
+                      convert_from=src, convert_to=dst)
         self._set(n.inputs["Vector"], v)
         return Sock(self, n.outputs[0], True)
 
