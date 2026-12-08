@@ -77,7 +77,6 @@ class Graph:
         if self._row > 24:
             self._row = 0
             self._col += 1
-        print(n)
         return n
 
     def next_column(self):
