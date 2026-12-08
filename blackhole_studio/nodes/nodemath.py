@@ -77,6 +77,7 @@ class Graph:
         if self._row > 24:
             self._row = 0
             self._col += 1
+        print(n)
         return n
 
     def next_column(self):
@@ -245,7 +246,10 @@ class Graph:
     def transform(self, v, src, dst, kind="POINT"):
         n = self.node("ShaderNodeVectorTransform", vector_type=kind,
                       convert_from=src, convert_to=dst)
-        self._set(n.inputs[0], v)
+
+        for i, socket in enumerate(n.inputs):
+            print(i, socket.name, socket.bl_idname)
+        self._set(n.inputs["Vector"], v)
         return Sock(self, n.outputs[0], True)
 
     def luminance(self, col):
