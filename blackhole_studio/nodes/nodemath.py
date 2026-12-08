@@ -244,10 +244,7 @@ class Graph:
 
     def transform(self, v, src, dst, kind="POINT"):
         n = self.node("ShaderNodeVectorTransform", vector_type=kind,
-                      convert_from=src, convert_to=dst)
-
-        for i, socket in enumerate(n.inputs):
-            print(i, socket.name, socket.bl_idname)
+                      convert_from=src, convert_to=dst)s
         self._set(n.inputs["Vector"], v)
         return Sock(self, n.outputs[0], True)
 
